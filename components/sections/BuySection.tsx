@@ -54,7 +54,7 @@ export function BuySection({
       ref={sectionRef}
       id="buy"
       aria-label={`Buy ${BRAND_NAME}`}
-      className={`relative flex min-h-screen w-full flex-col items-center justify-start px-4 pt-12 pb-[42vh] sm:px-8 sm:pt-16 sm:pb-[40vh] lg:px-12 ${textColor}`}
+      className={`relative flex min-h-screen w-full flex-col items-center justify-start px-4 pt-6 pb-[46vh] sm:px-8 sm:pt-8 sm:pb-[48vh] lg:px-12 ${textColor}`}
     >
       {/* Background matched to active flavour colour (below fixed 3D can z-20) */}
       <div
@@ -63,8 +63,8 @@ export function BuySection({
         className="absolute inset-0 z-10 border-t border-current/15"
       />
 
-      {/* Buy controls kept in the upper half above the bottom-center 3D can */}
-      <div className="relative z-30 flex w-full max-w-2xl flex-col items-center text-center">
+      {/* Buy controls kept compact in the upper half so >= 24px gap remains above the bottom-centre can */}
+      <div className="relative z-30 flex w-full max-w-xl flex-col items-center text-center">
         <p
           data-reveal
           className={`text-xs font-bold uppercase tracking-[0.22em] ${accentText}`}
@@ -74,7 +74,7 @@ export function BuySection({
 
         <h2
           data-reveal
-          className="mt-2 font-black uppercase leading-[0.95] tracking-[0.01em] text-[clamp(2rem,5.5vw,4rem)]"
+          className="mt-1.5 font-black uppercase leading-[0.95] tracking-[0.01em] text-[clamp(1.75rem,4.5vw,3rem)]"
         >
           {activeFlavour.name}
         </h2>
@@ -84,7 +84,7 @@ export function BuySection({
           data-reveal
           role="radiogroup"
           aria-label="Pack size options"
-          className="mt-6 grid w-full grid-cols-3 gap-2.5 sm:gap-4"
+          className="mt-4 grid w-full grid-cols-3 gap-2.5 sm:gap-3"
         >
           {activeFlavour.packOptions.map((pack, index) => {
             const isSelected = index === selectedPackIndex;
@@ -95,7 +95,7 @@ export function BuySection({
                 role="radio"
                 aria-checked={isSelected}
                 onClick={() => setSelectedPackIndex(index)}
-                className={`cursor-pointer rounded-2xl border p-3 sm:p-4 text-left ${
+                className={`cursor-pointer rounded-2xl border p-2.5 sm:p-3 text-left ${
                   isSelected ? activePackClasses : inactivePackClasses
                 }`}
               >
@@ -117,27 +117,27 @@ export function BuySection({
         {/* Price + Buy Now action bar */}
         <div
           data-reveal
-          className={`mt-5 flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 ${cardSurface}`}
+          className={`mt-3 flex w-full items-center justify-between gap-4 rounded-2xl border px-4 py-3 sm:px-5 ${cardSurface}`}
         >
           <div className="text-left">
             <p className={`text-[11px] sm:text-xs uppercase tracking-wider ${mutedText}`}>
               {activePack.sublabel}
             </p>
-            <p className="text-2xl sm:text-3xl font-black tabular-nums">
+            <p className="text-xl sm:text-2xl font-black tabular-nums">
               {activePack.price}
             </p>
           </div>
 
           <button
             type="button"
-            className={`cursor-pointer rounded-xl px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider ${buyBtnClasses}`}
+            className={`cursor-pointer rounded-xl px-5 py-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider ${buyBtnClasses}`}
           >
             Buy Now
           </button>
         </div>
 
         {/* Three flavour thumbnails */}
-        <div data-reveal className="mt-5">
+        <div data-reveal className="mt-3">
           <FlavourThumbnails
             flavours={flavours}
             activeFlavourIndex={activeFlavourIndex}

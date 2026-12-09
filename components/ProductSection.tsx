@@ -251,7 +251,8 @@ export function ProductSection({
     <section
       ref={containerRef}
       aria-label={`${activeFlavour.name} product showcase`}
-      className="relative h-svh w-full overflow-hidden"
+      style={{ backgroundColor: flavours[activeFlavourIndex].bgColor }}
+      className="relative h-screen w-full overflow-hidden"
     >
       {/* Initial Hero layer (background z-0, copy z-30) */}
       <HeroOverlay />
@@ -261,7 +262,7 @@ export function ProductSection({
         data-product-bg
         aria-hidden="true"
         style={{ backgroundColor: flavours[activeFlavourIndex].bgColor }}
-        className="pointer-events-none absolute inset-0 z-10 will-change-transform"
+        className="pointer-events-none absolute inset-x-0 -inset-y-1 z-10 will-change-transform"
       />
 
       {/* Flavour-change colour wipe overlay (z-15: above product bg, below fixed 3D can z-20) */}

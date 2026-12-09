@@ -36,8 +36,8 @@ const CAN_SECTION_PATH: CanWaypoint[] = [
   {
     sectionId: "#taste",
     x: 0,
-    y: 0,
-    scale: 1.3,
+    y: 0.14,
+    scale: 1.05,
     rotationY: 6.28,
   },
   {
@@ -50,8 +50,8 @@ const CAN_SECTION_PATH: CanWaypoint[] = [
   {
     sectionId: "#buy",
     x: 0,
-    y: -1.2,
-    scale: 0.8,
+    y: -0.88,
+    scale: 0.64,
     rotationY: 0,
   },
 ];
@@ -88,12 +88,12 @@ export function useCanScrollPath({
 
       // Build one scrubbed ScrollTrigger timeline per section transition
       const buildSectionTimelines = (isDesktop: boolean) => {
-        // On mobile (< 768px): reduce scale by 30%, centre X at 0, and stack Y above/below text
+        // On mobile (< 768px): keep centred (x: 0), scaled down, and clear of text
         const mobileYMap: Record<string, number> = {
           "#ingredients": 0.92,
-          "#taste": 0.08,
+          "#taste": 0.2,
           "#nutrition": 0.92,
-          "#buy": -1.15,
+          "#buy": -1.08,
         };
 
         const mapPose = (waypoint: CanWaypoint) => ({
@@ -101,7 +101,9 @@ export function useCanScrollPath({
           y: isDesktop ? waypoint.y : (mobileYMap[waypoint.sectionId] ?? 0),
           scale: isDesktop
             ? waypoint.scale
-            : Number((waypoint.scale * 0.7).toFixed(2)),
+            : waypoint.sectionId === "#buy"
+              ? 0.5
+              : Number((waypoint.scale * 0.7).toFixed(2)),
           rotX: 0.08,
           rotY: waypoint.rotationY,
           rotZ: 0,

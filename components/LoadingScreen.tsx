@@ -13,12 +13,18 @@ interface LoadingScreenProps {
 }
 
 /**
- * Preloads a single image path and resolves once decoded (or on error/abort so it never hangs).
+ * Preloads and decodes an image path so switching flavours never hitches.
  */
 function preloadAsset(src: string): Promise<void> {
   return new Promise((resolve) => {
     const img = new window.Image();
-    img.onload = () => resolve();
+    img.onload = () => {
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {}).finally(resolve);
+      } else {
+        resolve();
+      }
+    };
     img.onerror = () => resolve();
     img.src = src;
   });
@@ -39,8 +45,12 @@ export function LoadingScreen({ onReady }: LoadingScreenProps) {
     let active = true;
 
     const labelAssets = flavours.map((flavour) => flavour.labelImage);
-    const firstSprites = flavours[0]?.particleImages ?? [];
-    const uniqueImages = Array.from(new Set([...labelAssets, ...firstSprites]));
+    const allParticleSprites = flavours.flatMap(
+      (flavour) => flavour.particleImages,
+    );
+    const uniqueImages = Array.from(
+      new Set([...labelAssets, ...allParticleSprites]),
+    );
     const totalTasks = 1 + uniqueImages.length; // 1 font task + image tasks
     let completed = 0;
 

@@ -63,12 +63,12 @@ export function TasteSection({ flavour }: TasteSectionProps) {
         {BRAND_NAME} · Taste Notes
       </p>
 
-      {/* Short tasting description anchored cleanly below the center can */}
-      <div className="relative z-30 mt-auto max-w-xl text-center pb-4">
+      {/* Short tasting description left-aligned with a max-width so it stays clear of the centred can */}
+      <div className="relative z-30 mt-auto w-full pb-4">
         <p className="sr-only">{flavour.tasteWord}</p>
         <p
           data-reveal
-          className={`text-sm sm:text-lg font-medium leading-relaxed ${mutedText}`}
+          className={`max-w-sm text-left text-sm sm:text-base font-medium leading-relaxed ${mutedText}`}
         >
           {flavour.tasteDescription}
         </p>

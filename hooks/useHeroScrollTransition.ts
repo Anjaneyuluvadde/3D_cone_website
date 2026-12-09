@@ -45,6 +45,7 @@ export function useHeroScrollTransition({
 
       // Shared builder for desktop & mobile scroll timelines
       const buildTimeline = (isDesktop: boolean) => {
+        const heroLayer = container.querySelector("[data-hero-layer]");
         const heroLines = container.querySelectorAll("[data-hero-line]");
         const heroCues = container.querySelectorAll("[data-hero-cue]");
         const productBg = container.querySelector("[data-product-bg]");
@@ -62,6 +63,7 @@ export function useHeroScrollTransition({
             start: "top top",
             end: "+=140%",
             pin: true,
+            anticipatePin: 1,
             scrub: true,
             invalidateOnRefresh: true,
           },
@@ -92,14 +94,23 @@ export function useHeroScrollTransition({
           );
         }
 
-        // 2. Product background & UI rise cleanly in sync from the bottom (0.05 -> 0.65)
+        // 2. Product background & UI rise cleanly in sync (0.05 -> 0.55) and hide Hero completely so no beige strip shows on scroll-back
         const risingLayers = [productBg, productUi].filter(Boolean);
         if (risingLayers.length > 0) {
           scrollTl.fromTo(
             risingLayers,
             { yPercent: 100 },
-            { yPercent: 0, duration: 0.6, ease: "power2.inOut" },
+            { yPercent: 0, duration: 0.5, ease: "power2.inOut" },
             0.05,
+          );
+        }
+
+        if (heroLayer) {
+          scrollTl.fromTo(
+            heroLayer,
+            { autoAlpha: 1 },
+            { autoAlpha: 0, duration: 0.12, ease: "none" },
+            0.44,
           );
         }
 
