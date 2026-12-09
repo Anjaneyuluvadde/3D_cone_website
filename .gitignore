@@ -1,0 +1,11 @@
+# Next.js build outputs
+.next/
+out/
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Environment & OS files
+.env*.local
+.DS_Store

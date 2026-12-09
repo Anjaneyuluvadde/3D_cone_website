@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Map the Next.js Inter Tight font CSS variable to Tailwind's font-sans utility */
+@theme inline {
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+}
